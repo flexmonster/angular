@@ -21,6 +21,11 @@ on:
         required: false
         type: boolean
         default: false
+      js_version:
+        description: '@flexmonster/js peer dependency version (defaults to version)'
+        required: false
+        type: string
+        default: ''
 
 jobs:
   publish:
@@ -40,10 +45,12 @@ jobs:
         env:
           INPUT_VERSION: ${{ inputs.version }}
           INPUT_TAG: ${{ inputs.tag }}
+          INPUT_JS_VERSION: ${{ inputs.js_version }}
         run: |
           VERSION="$INPUT_VERSION"
           DIST_TAG="$INPUT_TAG"
           echo "value=$VERSION"           >> "$GITHUB_OUTPUT"
+          echo "js_value=${INPUT_JS_VERSION:-$VERSION}" >> "$GITHUB_OUTPUT"
           echo "dist_tag=$DIST_TAG"       >> "$GITHUB_OUTPUT"
           echo "tag_flag=--tag $DIST_TAG" >> "$GITHUB_OUTPUT"
 
@@ -73,12 +80,12 @@ jobs:
       - name: Bump @flexmonster/js peer dependency
         working-directory: projects/flexmonster/angular
         env:
-          JS_VERSION: ${{ steps.version.outputs.value }}
+          JS_VERSION: ${{ steps.version.outputs.js_value }}
         run: npm pkg set "peerDependencies.@flexmonster/js=$JS_VERSION"
 
       - name: Install dependencies (also pins @flexmonster/js in root to the published peer)
         env:
-          JS_VERSION: ${{ steps.version.outputs.value }}
+          JS_VERSION: ${{ steps.version.outputs.js_value }}
         run: npm install "@flexmonster/js@$JS_VERSION" --save-exact --no-audit --no-fund
 
       - name: Build
