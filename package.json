@@ -1,8 +1,21 @@
 {
   "name": "@flexmonster/angular",
   "version": "0.0.0",
-  "description": "Angular wrapper for Flexmonster Pivot",
-  "license": "https://www.flexmonster.com/software-license-agreement/",
+  "description": "Angular wrapper for Flexmonster Pivot 3.0",
+  "keywords": [
+    "angular",
+    "flexmonster",
+    "pivot-table",
+    "pivot",
+    "charts",
+    "data-visualization",
+    "client-component"
+  ],
+  "homepage": "https://prerelease.flexmonster.com/",
+  "bugs": {
+    "url": "https://flexmonster.com/technical-support/"
+  },
+  "license": "SEE LICENSE IN LICENSE",
   "author": {
     "name": "Flexmonster",
     "email": "help@flexmonster.com"
@@ -17,18 +30,6 @@
     "test": "node scripts/smoke.mjs",
     "test:ng": "ng test",
     "serve:ssr:test-app": "node dist/test-app/server/server.mjs"
-  },
-  "prettier": {
-    "printWidth": 100,
-    "singleQuote": true,
-    "overrides": [
-      {
-        "files": "*.html",
-        "options": {
-          "parser": "angular"
-        }
-      }
-    ]
   },
   "private": true,
   "packageManager": "npm@11.4.1",
