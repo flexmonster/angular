@@ -17,6 +17,9 @@ import {
   type IFMReportOutputParams,
   type IFMSliceInputParams,
   type IFMSliceOutputParams,
+  type FormatTargetInputParams,
+  type FormatEntryOutputParams,
+  type SetFormatInputParams,
 } from '@flexmonster/js';
 import { FM_STATE_CONTEXT } from './state-context';
 
@@ -77,6 +80,9 @@ export class FMPivotTable implements AfterViewInit, OnDestroy, IFMPivotTable {
   getMemberSort(fieldName: string): Promise<IFMMemberSortOutputParams> { return this._pivotTable.getMemberSort(fieldName); }
   setMemberSort(sort: IFMMemberSortInputParams): Promise<void> { return this._pivotTable.setMemberSort(sort); }
   clearMemberSort(fieldName?: string): Promise<void> { return this._pivotTable.clearMemberSort(fieldName); }
+  getFormat(field?: FormatTargetInputParams): Promise<FormatEntryOutputParams> { return this._pivotTable.getFormat(field); }
+  setFormat(format: SetFormatInputParams, field?: FormatTargetInputParams): Promise<void> { return this._pivotTable.setFormat(format, field); }
+  clearFormat(field?: FormatTargetInputParams): Promise<void> { return this._pivotTable.clearFormat(field); }
   getSlice(): Promise<IFMSliceOutputParams> { return this._pivotTable.getSlice(); }
   setSlice(slice: IFMSliceInputParams): Promise<void> { return this._pivotTable.setSlice(slice); }
   getCell(rowIdx: number, colIdx: number): IFMGridCellObject { return this._pivotTable.getCell(rowIdx, colIdx); }
