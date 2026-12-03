@@ -20,9 +20,9 @@ import {
   type FMFlexmonsterViewType,
   type IFMSliceInputParams,
   type IFMSliceOutputParams,
-  type FormatTargetInputParams,
-  type FormatEntryOutputParams,
-  type SetFormatInputParams,
+  type IFMFormatTargetInputParams,
+  type IFMFormatEntryOutputParams,
+  type FMSetFormatInputParams,
 } from '@flexmonster/js';
 import { FM_STATE_CONTEXT } from './state-context';
 
@@ -85,9 +85,9 @@ export class FMFlexmonster implements AfterViewInit, OnDestroy, IFMFlexmonster {
   getMemberSort(fieldName: string): Promise<IFMMemberSortOutputParams> { return this._flexmonster.getMemberSort(fieldName); }
   setMemberSort(sort: IFMMemberSortInputParams): Promise<void> { return this._flexmonster.setMemberSort(sort); }
   clearMemberSort(fieldName?: string): Promise<void> { return this._flexmonster.clearMemberSort(fieldName); }
-  getFormat(field?: FormatTargetInputParams): Promise<FormatEntryOutputParams> { return this._flexmonster.getFormat(field); }
-  setFormat(format: SetFormatInputParams, field?: FormatTargetInputParams): Promise<void> { return this._flexmonster.setFormat(format, field); }
-  clearFormat(field?: FormatTargetInputParams): Promise<void> { return this._flexmonster.clearFormat(field); }
+  getFormat(field?: IFMFormatTargetInputParams): Promise<IFMFormatEntryOutputParams> { return this._flexmonster.getFormat(field); }
+  setFormat(format: FMSetFormatInputParams, field?: IFMFormatTargetInputParams): Promise<void> { return this._flexmonster.setFormat(format, field); }
+  clearFormat(field?: IFMFormatTargetInputParams): Promise<void> { return this._flexmonster.clearFormat(field); }
   getSlice(): Promise<IFMSliceOutputParams> { return this._flexmonster.getSlice(); }
   setSlice(slice: IFMSliceInputParams): Promise<void> { return this._flexmonster.setSlice(slice); }
   getReport(): IFMReportOutputParams { return this._flexmonster.getReport(); }
