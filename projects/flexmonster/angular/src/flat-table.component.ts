@@ -17,7 +17,7 @@ import {
   type IFMSliceOutputParams,
   type IFMFormatTargetInputParams,
   type IFMFormatEntryOutputParams,
-  type FMSetFormatInputParams,
+  type IFMFormatEntryInputParams,
 } from '@flexmonster/js';
 import { FM_STATE_CONTEXT } from './state-context';
 
@@ -70,7 +70,7 @@ export class FMFlatTable implements AfterViewInit, OnDestroy, IFMFlatTable {
   addConditionalFilter(filter: FMFilterEntryInputParams): Promise<void> { return this._flatTable.addConditionalFilter(filter); }
   clearConditionalFilters(fieldName: string): Promise<void> { return this._flatTable.clearConditionalFilters(fieldName); }
   getFormat(field?: IFMFormatTargetInputParams): Promise<IFMFormatEntryOutputParams> { return this._flatTable.getFormat(field); }
-  setFormat(format: FMSetFormatInputParams, field?: IFMFormatTargetInputParams): Promise<void> { return this._flatTable.setFormat(format, field); }
+  setFormat(format: Partial<IFMFormatEntryInputParams> | string, field?: IFMFormatTargetInputParams): Promise<void> { return this._flatTable.setFormat(format, field); }
   clearFormat(field?: IFMFormatTargetInputParams): Promise<void> { return this._flatTable.clearFormat(field); }
   getSlice(): Promise<IFMSliceOutputParams> { return this._flatTable.getSlice(); }
   setSlice(slice: IFMSliceInputParams): Promise<void> { return this._flatTable.setSlice(slice); }

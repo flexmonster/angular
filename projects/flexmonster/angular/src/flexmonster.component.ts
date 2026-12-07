@@ -22,7 +22,7 @@ import {
   type IFMSliceOutputParams,
   type IFMFormatTargetInputParams,
   type IFMFormatEntryOutputParams,
-  type FMSetFormatInputParams,
+  type IFMFormatEntryInputParams,
 } from '@flexmonster/js';
 import { FM_STATE_CONTEXT } from './state-context';
 
@@ -86,7 +86,7 @@ export class FMFlexmonster implements AfterViewInit, OnDestroy, IFMFlexmonster {
   setMemberSort(sort: IFMMemberSortInputParams): Promise<void> { return this._flexmonster.setMemberSort(sort); }
   clearMemberSort(fieldName?: string): Promise<void> { return this._flexmonster.clearMemberSort(fieldName); }
   getFormat(field?: IFMFormatTargetInputParams): Promise<IFMFormatEntryOutputParams> { return this._flexmonster.getFormat(field); }
-  setFormat(format: FMSetFormatInputParams, field?: IFMFormatTargetInputParams): Promise<void> { return this._flexmonster.setFormat(format, field); }
+  setFormat(format: Partial<IFMFormatEntryInputParams> | string, field?: IFMFormatTargetInputParams): Promise<void> { return this._flexmonster.setFormat(format, field); }
   clearFormat(field?: IFMFormatTargetInputParams): Promise<void> { return this._flexmonster.clearFormat(field); }
   getSlice(): Promise<IFMSliceOutputParams> { return this._flexmonster.getSlice(); }
   setSlice(slice: IFMSliceInputParams): Promise<void> { return this._flexmonster.setSlice(slice); }
