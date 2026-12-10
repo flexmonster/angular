@@ -1,6 +1,6 @@
 {
   "name": "@flexmonster/angular",
-  "version": "3.0.0-alpha.1.1",
+  "version": "3.0.0-alpha.1.2",
   "description": "Angular wrapper for Flexmonster Pivot 3.0",
   "keywords": [
     "angular",
@@ -24,7 +24,7 @@
   "peerDependencies": {
     "@angular/common": "^21.1.0",
     "@angular/core": "^21.1.0",
-    "@flexmonster/js": "3.0.0-alpha.1.1"
+    "@flexmonster/js": "3.0.0-alpha.1.2"
   },
   "dependencies": {
     "tslib": "^2.3.0"
