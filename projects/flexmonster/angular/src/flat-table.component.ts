@@ -70,7 +70,8 @@ export class FMFlatTable implements AfterViewInit, OnDestroy, IFMFlatTable {
   addConditionalFilter(filter: FMFilterEntryInputParams): Promise<void> { return this._flatTable.addConditionalFilter(filter); }
   clearConditionalFilters(fieldName: string): Promise<void> { return this._flatTable.clearConditionalFilters(fieldName); }
   getFormat(field?: IFMFormatTargetInputParams): Promise<IFMFormatEntryOutputParams> { return this._flatTable.getFormat(field); }
-  setFormat(format: Partial<IFMFormatEntryInputParams> | string, field?: IFMFormatTargetInputParams): Promise<void> { return this._flatTable.setFormat(format, field); }
+  addFormat(format: Partial<IFMFormatEntryInputParams>): Promise<void> { return this._flatTable.addFormat(format); }
+  setFormat(format: Partial<IFMFormatEntryInputParams> | string, field: IFMFormatTargetInputParams): Promise<void> { return this._flatTable.setFormat(format, field); }
   clearFormat(field?: IFMFormatTargetInputParams): Promise<void> { return this._flatTable.clearFormat(field); }
   getSlice(): Promise<IFMSliceOutputParams> { return this._flatTable.getSlice(); }
   setSlice(slice: IFMSliceInputParams): Promise<void> { return this._flatTable.setSlice(slice); }
