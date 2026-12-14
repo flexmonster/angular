@@ -23,10 +23,10 @@
   "repository": "https://github.com/flexmonster/angular",
   "peerDependencies": {
     "@angular/common": "^21.1.0",
-    "@angular/core": "^21.1.0",
-    "@flexmonster/js": "3.0.0-alpha.1.2"
+    "@angular/core": "^21.1.0"
   },
   "dependencies": {
+    "@flexmonster/js": "3.0.0-alpha.1.2",
     "tslib": "^2.3.0"
   },
   "sideEffects": false

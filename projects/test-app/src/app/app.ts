@@ -13,7 +13,7 @@ import '@flexmonster/js/flexmonster.css'
 
 //Import Toolbar component
 import { ToolbarComponent } from './toolbar/toolbar.component';
-import { FMFlexmonsterViewType, IFMFlexmonsterOptionsInputParams, StateInputParams } from '@flexmonster/js';
+import { FMFlexmonsterViewType, IFMFlexmonsterOptionsInputParams, IFMStateInputParams } from '@flexmonster/js';
 // import { DataSourceType, F16CompositeViewType } from '@flexmonster/js';
 
 @Component({
@@ -81,7 +81,7 @@ export class App implements AfterViewInit {
 		pivotTable: {}
 	};
 
-	public stateFmFlexmonster: StateInputParams =
+	public stateFmFlexmonster: IFMStateInputParams =
 		{
 			"id": "state-0",
 			"dataset": {
@@ -124,7 +124,7 @@ export class App implements AfterViewInit {
 
 	//#region flexmonster flat
 
-	public stateFmFlat: StateInputParams =
+	public stateFmFlat: IFMStateInputParams =
 		{
 			"id": "state-1",
 			"dataset": {
@@ -143,7 +143,7 @@ export class App implements AfterViewInit {
 
 	//#region flexmonster pivot
 
-	public stateFmPivot: StateInputParams =
+	public stateFmPivot: IFMStateInputParams =
 		{
 			"id": "state-2",
 			"dataset": {
@@ -187,7 +187,7 @@ export class App implements AfterViewInit {
 	//#region flexmonster group (shared state)
 	// A single state shared by every control inside <ngx-fm-group>.
 	// The pivot table and field list below inherit this state and stay in sync.
-	public stateGroup: StateInputParams =
+	public stateGroup: IFMStateInputParams =
 		{
 			"id": "state-group",
 			"dataset": {
