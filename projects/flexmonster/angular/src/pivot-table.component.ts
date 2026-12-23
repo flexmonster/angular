@@ -81,7 +81,8 @@ export class FMPivotTable implements AfterViewInit, OnDestroy, IFMPivotTable {
   setMemberSort(sort: IFMMemberSortInputParams): Promise<void> { return this._pivotTable.setMemberSort(sort); }
   clearMemberSort(fieldName?: string): Promise<void> { return this._pivotTable.clearMemberSort(fieldName); }
   getFormat(field?: IFMFormatTargetInputParams): Promise<IFMFormatEntryOutputParams> { return this._pivotTable.getFormat(field); }
-  setFormat(format: Partial<IFMFormatEntryInputParams> | string, field?: IFMFormatTargetInputParams): Promise<void> { return this._pivotTable.setFormat(format, field); }
+  addFormat(format: Partial<IFMFormatEntryInputParams>): Promise<void> { return this._pivotTable.addFormat(format); }
+  setFormat(format: Partial<IFMFormatEntryInputParams> | string, field: IFMFormatTargetInputParams): Promise<void> { return this._pivotTable.setFormat(format, field); }
   clearFormat(field?: IFMFormatTargetInputParams): Promise<void> { return this._pivotTable.clearFormat(field); }
   getSlice(): Promise<IFMSliceOutputParams> { return this._pivotTable.getSlice(); }
   setSlice(slice: IFMSliceInputParams): Promise<void> { return this._pivotTable.setSlice(slice); }
